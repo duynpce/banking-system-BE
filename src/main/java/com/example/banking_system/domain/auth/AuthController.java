@@ -42,7 +42,7 @@ public class AuthController {
     }
 
     @PostMapping("/refresh-token")
-    public ResponseEntity<ResponseDto<GetTokenResponse>> refreshToken(@CookieValue("refreshToken") String refreshToken
+        public ResponseEntity<ResponseDto<GetTokenResponse>> refreshToken(@CookieValue("refreshToken") String refreshToken
             , HttpServletResponse response) {
         GetTokenResponse getTokenResponse = authService.refreshToken(refreshToken);
 
@@ -56,7 +56,7 @@ public class AuthController {
                 .build();
 
         getTokenResponse.setRefreshToken(null);
-        response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+        response.   addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
         return ResponseEntity.ok(ResponseDto.success(getTokenResponse, "token refreshed successfully"));
     }
 
