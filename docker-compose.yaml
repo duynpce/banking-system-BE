@@ -3,16 +3,34 @@ services:
     build: .
     container_name: banking-system
     restart: unless-stopped
-    ports:
-      - "443:8080"
     mem_limit: 550m
     env_file:
       - .env
     environment:
       SPRING_PROFILES_ACTIVE: prod
       PORT: 8080
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
     logging:
       driver: json-file
       options:
         max-size: "10m"
         max-file: "3"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy
+    restart: unless-stopped
+    mem_limit: 80m
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  caddy_data:
+  caddy_config:
